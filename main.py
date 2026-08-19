@@ -61,11 +61,12 @@ def read_movie(db: db_dependency, movie_id: int):
     return movie_to_dict(movie)
 
 
+
 @app.post('/create_movies')
 def create_movie(db: db_dependency, new_movie: MovieCreate):
     existing_movie = db.query(Movies).filter(Movies.movie_id == new_movie.movie_id).first()
     if existing_movie is not None:
-        raise HTTPException(status_code=400, detail='Movie with this movie_id already exists')
+        raise HTTPException(status_code=400, detail='Movie with this movie id already exists')
 
     movie_model = Movies(**new_movie.model_dump())
     db.add(movie_model)
@@ -73,6 +74,7 @@ def create_movie(db: db_dependency, new_movie: MovieCreate):
     db.refresh(movie_model)
 
     return JSONResponse(status_code=201, content=movie_to_dict(movie_model))
+
 
 
 @app.put('/movies/{movie_id}')
@@ -89,6 +91,7 @@ def update_movie(db: db_dependency, movie_id: int, update_movie: MovieUpdate):
     db.refresh(movie)
 
     return JSONResponse(status_code=200, content=movie_to_dict(movie))
+
 
 
 @app.delete('/movies/{movie_id}')
